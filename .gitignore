@@ -1,0 +1,6 @@
+build/
+.gleam/
+*.beam
+erl_crash.dump
+.DS_Store
+node_modules/

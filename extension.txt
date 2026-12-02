@@ -1,0 +1,24 @@
+Describe your extension(s) here before implementing them.
+
+Colorful Geometry Toolkit
+
+This extension adds new drawable shapes and an explicit coloring system so
+drawings are not limited to a single app-chosen stroke color.
+
+New Shape variants (Point, Line, and Path are unchanged):
+- ColorLine(start, end, color): a line with a user-chosen color
+- Circle(center, radius) and ColorCircle(center, radius, color): outlined circles
+- Polyline(points) and ColorPolyline(points, color): connected multi-point paths
+
+Because the draw language has no string type, colours are Color(r, g, b)
+records. Helper built-ins rgb(r, g, b) and hsl(h, s, l) build those colours
+from shape_slider, recursion depth, or other integers (channels are clamped;
+hsl uses degrees and percent saturation/lightness).
+
+Rendering animates these shapes with the same timed reveal as lines: circles
+are sampled into polylines, and each Path still has start, end, and thickness,
+while the canvas strokes the visible portion of the geometry each frame.
+
+The drawing library includes example sketches (rainbow_rings, color_star) that
+mix colored lines, circles, and polylines so users can open them from the
+dropdown and experiment.
