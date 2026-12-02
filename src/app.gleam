@@ -30,10 +30,10 @@ pub const public_url = "https://njoji.github.io/animator/"
 pub const include_app_in_gallery = True
 
 /// A link to your video from Problem 14, which anyone with the link can watch.
-pub const video_url = ""
+pub const video_url = "https://drive.google.com/file/d/1wYVLireOA7HUsaqcIka6hxFcIsjSqco1/view"
 
 /// Set to True if you would like your video included in the course gallery.
-pub const include_video_in_gallery = False
+pub const include_video_in_gallery = True
 
 const default_shape_slider = 10
 
@@ -306,13 +306,26 @@ fn view_controls(model: Model) -> Element(Msg) {
       max: "3",
       step: "0.1",
       on_input: fn(raw) {
-        case float.parse(raw) {
+        case parse_speed(raw) {
           Ok(rate) -> SetSpeed(rate)
           Error(_) -> SetSpeed(model.speed)
         }
       },
     ),
   ])
+}
+
+/// HTML range endpoints are often "3" / "-3" without a decimal point; Gleam's
+/// float.parse rejects those, so also accept plain integers.
+fn parse_speed(raw: String) -> Result(Float, Nil) {
+  case float.parse(raw) {
+    Ok(rate) -> Ok(rate)
+    Error(_) ->
+      case int.parse(raw) {
+        Ok(n) -> Ok(int.to_float(n))
+        Error(_) -> Error(Nil)
+      }
+  }
 }
 
 fn view_slider(
